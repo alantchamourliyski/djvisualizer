@@ -12,10 +12,10 @@ import queue
 import sys
 
 # Configuration
-SAMPLE_RATE = 48000  # Hercules controllers typically use 48kHz
+SAMPLE_RATE = 44100  # Hercules controllers typically use 48.1kHz
 BLOCK_SIZE = 2048    # Number of frames per block
 CHANNELS = 2         # Stereo audio
-UPDATE_INTERVAL = 50 # Milliseconds between plot updates
+UPDATE_INTERVAL = .1 # Milliseconds between plot updates
 
 # Create a queue to store audio data
 audio_queue = queue.Queue()
@@ -190,10 +190,10 @@ def main():
     x_wave = np.arange(0, BLOCK_SIZE) / sample_rate * 1000  # Convert to milliseconds
     line_left, = ax1.plot(x_wave, np.zeros(BLOCK_SIZE), 'b-', label='Left Channel', linewidth=0.7)
     line_right, = ax1.plot(x_wave, np.zeros(BLOCK_SIZE), 'r-', label='Right Channel', linewidth=0.7)
-    ax1.set_ylim(-0.01, 0.01)  # Scaled 100x for quiet signals
+    ax1.set_ylim(-1, 1)  
     ax1.set_xlabel('Time (ms)', fontsize=10)
     ax1.set_ylabel('Amplitude', fontsize=10)
-    ax1.set_title('Waveform (Time Domain) - Zoomed 100x for quiet signals', fontsize=11)
+    ax1.set_title('Waveform (Time Domain)', fontsize=11)
     ax1.legend(loc='upper right')
     ax1.grid(True, alpha=0.3)
     
@@ -207,8 +207,8 @@ def main():
     spectrum_left, = ax2.plot(freqs, np.zeros(len(freqs)), 'b-', label='Left Channel', linewidth=1)
     spectrum_right, = ax2.plot(freqs, np.zeros(len(freqs)), 'r-', label='Right Channel', linewidth=1)
     ax2.set_xlim(20, 20000)
-    ax2.set_ylim(-80, 0)
-    ax2.set_xscale('log')
+    ax2.set_ylim(0, 60)
+    #ax2.set_xscale('log')
     ax2.set_xlabel('Frequency (Hz)', fontsize=10)
     ax2.set_ylabel('Magnitude (dB)', fontsize=10)
     ax2.set_title('Frequency Spectrum', fontsize=11)
